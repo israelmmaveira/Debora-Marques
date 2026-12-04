@@ -1,5 +1,6 @@
 import { Play } from 'lucide-react'
 import type { VideoItem } from '../data/portfolio'
+import { asset } from '../lib/assets'
 
 interface PhoneMockupProps {
   reel: VideoItem
@@ -34,7 +35,7 @@ export function PhoneMockup({
           }`}
         />
         <img
-          src={reel.thumbUrl}
+          src={asset(reel.thumbUrl)}
           alt=""
           loading="eager"
           decoding="async"

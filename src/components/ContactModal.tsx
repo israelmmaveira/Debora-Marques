@@ -4,6 +4,7 @@ import { MaximalistIcon } from './MaximalistIcon'
 import { LinkedInIcon, WhatsAppIcon } from './BrandIcons'
 import { useUI } from '../context/UIContext'
 import { profile } from '../data/portfolio'
+import { asset } from '../lib/assets'
 
 export function ContactModal() {
   const { contactOpen, closeContact, copyEmail } = useUI()
@@ -17,7 +18,7 @@ export function ContactModal() {
     >
       <div className="relative overflow-hidden bg-grad-deep p-7 pr-16 text-white">
         <img
-          src="/brand/eye-cream.png"
+          src={asset('/brand/eye-cream.png')}
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute -right-8 -top-8 w-32 select-none opacity-25"

@@ -15,6 +15,7 @@ import { SectionHeading } from '../components/SectionHeading'
 import { GraphicSticker } from '../components/GraphicSticker'
 import { profile, specialties } from '../data/portfolio'
 import type { SpecialistIcon } from '../data/portfolio'
+import { asset } from '../lib/assets'
 
 const specialtyIcons: Record<SpecialistIcon, LucideIcon> = {
   palette: Palette,
@@ -92,7 +93,7 @@ export default function Home() {
 
         <div className="relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] bg-grad-deep p-6 text-white shadow-soft-bento sm:p-8 lg:col-span-4">
           <img
-            src="/brand/eye-cream.png"
+            src={asset('/brand/eye-cream.png')}
             alt=""
             aria-hidden="true"
             className="pointer-events-none absolute -right-12 -top-12 w-48 select-none opacity-20"
@@ -110,7 +111,7 @@ export default function Home() {
             <span className="absolute h-48 w-48 rounded-full bg-brandYellow/25 blur-2xl" />
             <div className="relative flex aspect-square w-full max-w-[230px] items-center justify-center rounded-full border border-white/20 bg-white/10 p-8 backdrop-blur">
               <img
-                src="/brand/eye-cream.png"
+                src={asset('/brand/eye-cream.png')}
                 alt={`Marca de ${profile.name}`}
                 className="w-full drop-shadow-2xl"
               />

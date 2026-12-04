@@ -1,5 +1,6 @@
 import type { DesignProject } from '../data/portfolio'
 import { GraphicSticker } from './GraphicSticker'
+import { asset } from '../lib/assets'
 
 const palettes: Record<
   DesignProject['cover']['accent'],
@@ -44,7 +45,7 @@ export function ProjectCover({ project, className = 'aspect-[4/3]' }: ProjectCov
     return (
       <div className={`relative overflow-hidden ${className}`}>
         <img
-          src={project.coverUrl}
+          src={asset(project.coverUrl)}
           alt={`Capa do projeto ${project.title}`}
           loading="lazy"
           className="h-full w-full object-cover"

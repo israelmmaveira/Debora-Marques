@@ -31,7 +31,7 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <UIProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
         <ScrollToTop />
         <div className="flex min-h-screen flex-col pb-24 md:pb-6">
           <Navbar />

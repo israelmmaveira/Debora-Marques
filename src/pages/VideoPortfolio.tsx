@@ -8,6 +8,7 @@ import { PhoneMockup } from '../components/PhoneMockup'
 import { GraphicSticker } from '../components/GraphicSticker'
 import { ContactBanner } from '../components/ContactBanner'
 import { showreel, videoSectors } from '../data/portfolio'
+import { asset } from '../lib/assets'
 import type { SectorBackground, StickerName, VideoItem } from '../data/portfolio'
 
 const sectorStyles: Record<
@@ -97,7 +98,7 @@ export default function VideoPortfolio() {
         className="group relative w-full overflow-hidden rounded-[2.5rem] bg-grad-deep text-left shadow-soft-bento"
       >
         <img
-          src={showreel.thumbUrl}
+          src={asset(showreel.thumbUrl)}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity transition-transform duration-700 group-hover:scale-105"
@@ -204,7 +205,7 @@ export default function VideoPortfolio() {
             ) : (
               <div className="flex h-full w-full items-center justify-center gap-7">
                 <img
-                  src={selected.thumbUrl}
+                  src={asset(selected.thumbUrl)}
                   alt={`Preview do reel ${selected.title}`}
                   className="mockup-shadow h-full w-auto object-contain"
                 />

@@ -1,4 +1,5 @@
 import type { StickerName } from '../data/portfolio'
+import { asset } from '../lib/assets'
 
 const sources: Record<StickerName, string> = {
   spiral: '/brand/spiral.png',
@@ -20,7 +21,7 @@ interface GraphicStickerProps {
 export function GraphicSticker({ name, className = '', rotate = 0, alt }: GraphicStickerProps) {
   return (
     <img
-      src={sources[name]}
+      src={asset(sources[name])}
       alt={alt ?? ''}
       aria-hidden={alt ? undefined : true}
       draggable={false}
