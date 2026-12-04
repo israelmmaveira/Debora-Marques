@@ -1,7 +1,13 @@
-# Alex Rivera — Portfólio (Bento Tech + Ícones 3D)
+# Débora Marques — Portfólio
 
-Portfólio de 4 páginas construído com Vite + React 19 + TypeScript + Tailwind CSS,
-seguindo a direção de arte descrita em `../DESING.md`.
+Site de portfólio de **Débora Marques** (videomaker e designer visual), com estética
+editorial maximalista, mockups de reels e conteúdo centralizado para edição.
+
+**Site publicado:** https://israelmmaveira.github.io/debolinha/
+
+## Stack
+
+Vite + React 19 + TypeScript + Tailwind CSS + Framer Motion + Lucide.
 
 ## Rodar o projeto
 
@@ -11,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Abra o endereço mostrado no terminal (por padrão `http://localhost:5173`).
+Abra `http://localhost:5173`.
 
 ```bash
 npm run build     # TypeScript + build de produção em dist/
@@ -25,21 +31,21 @@ Todo o conteúdo está centralizado em **`src/data/portfolio.ts`**:
 
 | Campo | O que muda |
 | --- | --- |
-| `profile` | nome, cargo, cidade, bio, e-mail, WhatsApp, LinkedIn, métricas, foto |
+| `profile` | nome, cargo, cidade, bio, e-mail, WhatsApp, LinkedIn, métricas |
 | `specialties` | os 4 cards de especialidade da home |
 | `experience` / `education` / `tools` | currículo |
-| `designProjects` | portfólio de design (a capa é a URL em `coverUrl`) |
-| `showreel` / `videoProjects` | portfólio de vídeo |
+| `designProjects` | portfólio de design (`coverUrl` substitui a capa gráfica) |
+| `showreel` / `videoSectors` | showreel e reels organizados por setor |
 
 ### Vídeos
 
-Em `videoProjects` e `showreel`, preencha `videoUrl` com:
+Em `showreel` e em `videoSectors[].reels[]`, preencha `videoUrl` com:
 
 - link do YouTube (`https://youtu.be/ID` ou `https://www.youtube.com/watch?v=ID`)
 - link do Vimeo (`https://vimeo.com/ID`)
 - URL direta de um `.mp4` / `.webm`
 
-Com `videoUrl: null` o modal mostra um preview ilustrado.
+Com `videoUrl: null`, o modal mostra o preview com o mockup do reel.
 
 ### Currículo em PDF
 
@@ -49,25 +55,13 @@ Coloque o PDF em `public/` (ex.: `public/cv.pdf`) e ajuste:
 cvUrl: '/cv.pdf'
 ```
 
-O botão "Baixar CV (PDF)" abre o arquivo; sem `cvUrl`, ele apenas exibe o toast.
+Sem `cvUrl`, o botão exibe um aviso de que o PDF está em breve.
 
-### Fotos
+### Imagens
 
-Troque `profile.portraitUrl` e os `coverUrl`/`thumbUrl` por imagens locais
-(ex.: `/fotos/retrato.jpg` dentro de `public/`). As URLs atuais usam o serviço
-[placehold.co](https://placehold.co) apenas como placeholder.
-
-## Estrutura
-
-```
-src/
-  components/   Navbar, MobileNav, ContactModal, ContactBanner, MediaModal,
-                Toast, Modal, MaximalistIcon, VideoPlayer, LogoMark...
-  context/      UIContext (modal de contato, toast, copiar e-mail)
-  data/         portfolio.ts (todo o conteúdo editável)
-  lib/          media.ts (conversão de YouTube/Vimeo em embed)
-  pages/        Home, Resume, DesignPortfolio, VideoPortfolio
-```
+- Elementos gráficos recoloridos: `public/brand/`
+- Mockups dos reels: `public/reels/`
+- Para trocar uma capa de projeto, use `coverUrl` em `designProjects`.
 
 ## Rotas
 
@@ -78,5 +72,25 @@ src/
 | `/design` | Portfólio de Design |
 | `/videomaker` | Portfólio Videomaker |
 
-Como usa `BrowserRouter`, em hospedagem estática é preciso configurar fallback
-para `index.html` (SPA rewrite). `npm run dev` e `npm run preview` já fazem isso.
+## Deploy
+
+O deploy é feito pelo GitHub Actions em `.github/workflows/deploy.yml` a cada push
+na `main`. O site é publicado em **GitHub Pages** sob `/debolinha/`:
+
+- `vite.config.ts` aplica `base: '/debolinha/'` somente no build.
+- `BrowserRouter` usa `import.meta.env.BASE_URL` como basename.
+- O workflow copia `dist/index.html` para `dist/404.html` para o fallback das rotas
+  do SPA no GitHub Pages.
+
+## Estrutura
+
+```
+src/
+  components/   Navbar, MobileNav, ContactModal, ContactBanner, MediaModal,
+                Toast, Modal, MaximalistIcon, VideoPlayer, PhoneMockup,
+                ProjectCover, GraphicSticker, SectionHeading...
+  context/      UIContext (modal de contato, toast, copiar e-mail)
+  data/         portfolio.ts (todo o conteúdo editável)
+  lib/          media.ts (YouTube/Vimeo) e assets.ts (base do Vite)
+  pages/        Home, Resume, DesignPortfolio, VideoPortfolio
+```
