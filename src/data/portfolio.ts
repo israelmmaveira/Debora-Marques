@@ -1,5 +1,5 @@
 export type Accent = 'blue' | 'green' | 'red' | 'yellow'
-export type DesignCategory = 'branding' | 'ui' | 'campanha'
+export type DesignCategory = 'id-visual' | 'producao'
 export type SpecialistIcon = 'palette' | 'video' | 'motion' | 'ui'
 export type NavIcon = 'user' | 'resume' | 'design' | 'video'
 export type StickerName = 'spiral' | 'eye' | 'sun' | 'flower' | 'lips' | 'pattern'
@@ -40,7 +40,8 @@ export interface Experience {
   role: string
   company: string
   location: string
-  description: string
+  description?: string
+  bullets?: string[]
   accent: Accent
 }
 
@@ -62,6 +63,8 @@ export interface DesignProject {
   category: DesignCategory
   tag: string
   year: string
+  /** Período exibido no selo da capa (ex.: "2022 - 2026"). */
+  coverPeriod: string
   /** Se preenchido, substitui a capa gráfica gerada. */
   coverUrl: string | null
   cover: ProjectCover
@@ -111,8 +114,8 @@ export const profile: Profile = {
   role: 'Videomaker & Designer Visual',
   subtitle: 'Vídeo, conteúdo & direção',
   city: 'Belo Horizonte, MG',
-  bio: 'Videomaker e designer visual apaixonada por transformar marcas em narrativas. Capto produtos, cubro cultura e construo conteúdo mobile que prende a atenção do primeiro ao último frame.',
-  availability: 'Disponível para projetos & conteúdo',
+  bio: 'designer, social media e videomaker mobile em busca de transformar marcas através do digital.',
+  availability: 'Disponível para projetos',
   experienceYears: 6,
   email: 'debora.marquesrr@gmail.com',
   whatsappUrl:
@@ -123,37 +126,35 @@ export const profile: Profile = {
   cvUrl: null,
   metrics: [
     { value: '6+', label: 'Anos criando', accent: 'blue' },
-    { value: '140+', label: 'Reels entregues', accent: 'red' },
-    { value: '30+', label: 'Marcas atendidas', accent: 'green' },
+    { value: '100+', label: 'criativos entregues', accent: 'red' },
+    { value: '20+', label: 'Marcas atendidas', accent: 'green' },
   ],
 }
 
 export const specialties: Specialty[] = [
   {
     title: 'Conteúdo Mobile',
-    description:
-      'Reels e stories com cortes rítmicos, tipografia em movimento e narrativa pensada para o feed.',
+    description: 'Captação e edição de vídeos com o tom da sua marca.',
     accent: 'red',
     icon: 'video',
   },
   {
-    title: 'Direção & Captação',
+    title: 'Design Gráfico',
     description:
-      'Direção de cena, luz e câmera para produtos, cultura, bastidores e coberturas de evento.',
+      'Desdobramentos de marca, diagramação e peças gráficas que conversam com sua identidade.',
     accent: 'blue',
     icon: 'palette',
   },
   {
-    title: 'Edição & Motion',
+    title: 'Produção de conteúdo',
     description:
-      'Montagem, color grading, sound design e motion graphics com acabamento cinematográfico.',
+      'Análise, planejamento, calendário editorial, criação de textos adaptados a cada canal de comunicação e agendamento de publicações em diferentes plataformas.',
     accent: 'yellow',
     icon: 'motion',
   },
   {
     title: 'Identidade Visual',
-    description:
-      'Sistemas de marca, direção de arte e peças gráficas que conversam com o audiovisual.',
+    description: 'Identidades que dão forma à sua marca.',
     accent: 'green',
     icon: 'ui',
   },
@@ -161,19 +162,25 @@ export const specialties: Specialty[] = [
 
 export const experience: Experience[] = [
   {
-    period: '2023 — Atual',
-    role: 'Videomaker & Criadora de Conteúdo',
-    company: 'Estúdio Autoral',
-    location: 'Belo Horizonte / Remoto',
-    description:
-      'Direção, captação e edição de conteúdo para marcas de moda, joalheria, cultura e lifestyle. Do roteiro ao corte final para Instagram, TikTok e campanhas.',
+    period: '2020 — 2021',
+    role: 'Designer & Social Media',
+    company: 'agência digital experience',
+    location: 'Belo Horizonte',
+    bullets: [
+      'Planejamento, criação e agendamento de conteúdos para diferentes nichos e objetivos de negócio.',
+      'Atuação na comunicação dos próprios perfis da agência no Instagram, LinkedIn e Facebook, também nos perfis de clientes dos segmentos de ótica, proteção veicular e consultoria tributária.',
+      'Pesquisa de tendências, definição de pautas, criação de peças gráficas e edição de vídeos para redes sociais.',
+      'Gestão e otimização de presença local por meio do Google Meu Negócio (atual Perfil da Empresa no Google).',
+      'Geração de relatórios e acompanhamento de resultados.',
+      'Apoio em e-mail marketing, SEO e revisão de textos para blog.',
+    ],
     accent: 'blue',
   },
   {
-    period: '2021 — 2023',
-    role: 'Designer Visual & Social Media',
-    company: 'Agência Pulso',
-    location: 'Remoto',
+    period: '2022',
+    role: 'Social Media',
+    company: 'Agência Orquestra',
+    location: 'Brasil + Chile | Remoto',
     description:
       'Criação de identidades, kits de campanha e conteúdo audiovisual para contas nacionais. Integração entre direção de arte e performance nas redes.',
     accent: 'green',
@@ -215,83 +222,91 @@ export const tools: string[] = [
 
 export const designCategories: { value: DesignCategory | 'todos'; label: string }[] = [
   { value: 'todos', label: 'Todos' },
-  { value: 'branding', label: 'Branding' },
-  { value: 'ui', label: 'UI / Web' },
-  { value: 'campanha', label: 'Campanhas' },
+  { value: 'id-visual', label: 'ID Visual' },
+  { value: 'producao', label: 'Produção de conteúdo' },
 ]
 
 export const designProjects: DesignProject[] = [
   {
     id: 1,
-    title: 'Ancestrar — Identidade & Conteúdo',
-    category: 'branding',
-    tag: 'Branding',
+    title: 'Ancestrar — Conteúdo',
+    category: 'producao',
+    tag: 'Produção de conteúdo',
     year: '2026',
+    coverPeriod: '2022 - 2026',
     coverUrl: null,
     cover: { accent: 'blue', sticker: 'lips', label: 'Ancestrar' },
     description:
-      'Identidade visual e direção de conteúdo para marca de joias autorais, unindo fotografia de produto, embalagem e um feed com assinatura própria.',
-    deliverables: ['Identidade visual', 'Direção de arte', 'Fotografia de produto', 'Kit social'],
+      'Criação de conteúdo para marca de joias autorais, unindo fotografia de produto, design e um feed com assinatura própria.',
+    deliverables: ['Conteúdo para redes', 'Fotografia de produto', 'Design gráfico', 'Feed'],
   },
   {
     id: 2,
-    title: 'Samba da Meia Noite — Campanha',
-    category: 'campanha',
-    tag: 'Campanha',
+    title: 'Projeto Samba da Meia Noite — Conteúdo',
+    category: 'producao',
+    tag: 'Produção de conteúdo',
     year: '2025',
+    coverPeriod: '2022',
     coverUrl: null,
     cover: { accent: 'yellow', sticker: 'sun', label: 'Samba' },
     description:
-      'Campanha de comunicação para o projeto cultural, com cobertura de rodas, cortes verticais e peças gráficas de alta energia.',
-    deliverables: ['Key visual', 'Cobertura de evento', 'Reels', 'Cartazes'],
+      'Produção de conteúdo para o projeto cultural, com cobertura de rodas, criação de peças gráficas para projetos de lei de incentivo.',
+    deliverables: [
+      'Cobertura de eventos',
+      'Peças gráficas',
+      'Conteúdo para redes',
+      'Projetos de lei de incentivo',
+    ],
   },
   {
     id: 3,
-    title: 'Rudá Breaker — Cobertura & Social',
-    category: 'campanha',
-    tag: 'Conteúdo',
+    title: 'Metá Documentário - Identidade Visual',
+    category: 'id-visual',
+    tag: 'ID Visual',
     year: '2025',
+    coverPeriod: '2025 - 2026',
     coverUrl: null,
-    cover: { accent: 'green', sticker: 'flower', label: 'Rudá' },
+    cover: { accent: 'green', sticker: 'flower', label: 'Metá' },
     description:
-      'Cobertura audiovisual de oficina e eventos, transformada em série de conteúdos documentais para as redes do projeto.',
-    deliverables: ['Direção de cena', 'Captação', 'Edição', 'Pacote social'],
+      'Desenvolvimento de identidade visual para projeto de criação documental sobre pessoas dissidentes de gênero nas religiões de matriz africana.',
+    deliverables: ['Identidade visual', 'Direção de arte', 'Aplicações', 'Manual de marca'],
   },
   {
     id: 4,
-    title: 'Lumina Coffee — Packaging',
-    category: 'branding',
-    tag: 'Branding',
+    title: 'Psicanalista Dr. Luis Stoppiello - Identidade Visual',
+    category: 'id-visual',
+    tag: 'ID Visual',
     year: '2025',
+    coverPeriod: '2025 - 2026',
     coverUrl: null,
-    cover: { accent: 'red', sticker: 'lips', label: 'Lumina' },
-    description:
-      'Embalagens e selos ilustrados para torrefação artesanal, com acabamento gráfico maximalista e leitura de prateleira.',
-    deliverables: ['Rótulos', 'Embalagens', 'Ilustração', 'Mockups'],
+    cover: { accent: 'red', sticker: 'lips', label: 'Dr. Luis Stoppiello' },
+    description: 'Projeto de identidade visual para psicanalista argentino.',
+    deliverables: ['Identidade visual', 'Logo', 'Aplicações', 'Manual de marca'],
   },
   {
     id: 5,
-    title: 'Pulse Studio — Web Experience',
-    category: 'ui',
-    tag: 'UI / Web',
+    title: 'Projeto Viva Música - Identidade Visual',
+    category: 'id-visual',
+    tag: 'ID Visual',
     year: '2026',
+    coverPeriod: '2022',
     coverUrl: null,
-    cover: { accent: 'yellow', sticker: 'eye', label: 'Pulse' },
+    cover: { accent: 'yellow', sticker: 'eye', label: 'Viva Música' },
     description:
-      'Site de alta performance para estúdio de arquitetura, com direção de arte digital, motion de interface e layout responsivo.',
-    deliverables: ['Direção de arte', 'UI responsiva', 'Motion', 'Front-end'],
+      'Criação de identidade visual e peças gráficas para projeto de show musical e sonorização.',
+    deliverables: ['Identidade visual', 'Peças gráficas', 'Aplicações', 'Comunicação do projeto'],
   },
   {
     id: 6,
-    title: 'Corrida Urbana BH — Key Visual',
-    category: 'campanha',
-    tag: 'Campanha',
+    title: 'Agência Digital Experience — Conteúdo',
+    category: 'producao',
+    tag: 'Produção de conteúdo',
     year: '2024',
+    coverPeriod: '2020 - 2021',
     coverUrl: null,
-    cover: { accent: 'blue', sticker: 'flower', label: 'Corrida' },
-    description:
-      'Identidade de evento esportivo com kit de corrida, medalhas e peças de alto impacto para rua e redes sociais.',
-    deliverables: ['Key visual', 'Kit de evento', 'Medalhas', 'OOH e social'],
+    cover: { accent: 'blue', sticker: 'flower', label: 'Agência Digital Ex.' },
+    description: 'Produção de conteúdo para agência de marketing digital.',
+    deliverables: ['Planejamento', 'Calendário editorial', 'Design gráfico', 'Edição de vídeo'],
   },
 ]
 
@@ -299,7 +314,7 @@ export const showreel: VideoProject = {
   id: 0,
   title: 'Showreel 2026',
   duration: '01:32',
-  category: 'Direção / Conteúdo / Motion',
+  category: 'Direção / Conteúdo / Edição',
   thumbUrl: '/brand/pattern.webp',
   videoUrl: null,
   description:
@@ -357,8 +372,7 @@ export const videoSectors: VideoSector[] = [
     id: 'samba',
     title: 'Samba da Meia Noite',
     subtitle: 'Conteúdo cultural para o Instagram.',
-    description:
-      'Cobertura de rodas, ensaios e encontros. Câmera solta, som direto e edição que acompanha a batida — cultura vivida, não posada.',
+    description: 'Cobertura de rodas, ensaios e encontros. Cultura vivida, não posada.',
     background: 'yellow',
     reels: [
       {
@@ -401,7 +415,7 @@ export const videoSectors: VideoSector[] = [
   },
   {
     id: 'ruda',
-    title: 'Rudá Breaker',
+    title: 'Rudá Gonçalves',
     subtitle: 'Cobertura de oficina e conteúdo para o Instagram.',
     description:
       'Documentário curto de oficina e eventos: aprendizado, comunidade e movimento. Conteúdo que mostra o processo, não só o resultado.',
@@ -455,21 +469,21 @@ export const videoSectors: VideoSector[] = [
     reels: [
       {
         id: 401,
-        title: '#prensadão EP',
+        title: 'Workshop de comunicação',
         duration: '00:21',
         thumbUrl: '/reels/diversos-1.webp',
         videoUrl: null,
         description:
-          'Bastidor de edição e criação de conteúdo para o EP, com foco no processo e na rotina do estúdio.',
+          'Registro do workshop com dinâmicas, depoimentos e bastidores do processo.',
       },
       {
         id: 402,
-        title: 'Cortejo',
+        title: 'Atividade cultural',
         duration: '00:38',
         thumbUrl: '/reels/diversos-2.webp',
         videoUrl: null,
         description:
-          'Registro de cortejo e manifestação cultural com câmera solta e montagem rítmica.',
+          'Cobertura de atividade cultural com câmera solta, som direto e montagem rítmica.',
       },
     ],
   },

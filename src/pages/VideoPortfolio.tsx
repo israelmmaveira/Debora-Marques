@@ -77,7 +77,7 @@ export default function VideoPortfolio() {
               Audiovisual mobile
             </span>
             <h1 className="display-tight mt-4 text-4xl text-balance sm:text-5xl lg:text-6xl">
-              Portfólio <span className="text-brandYellow">videomaker</span>.
+              Portfólio <span className="text-brandYellow">videomaker mobile</span>.
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">
               Reels, coberturas e conteúdo organizados por setor. Produto, cultura,

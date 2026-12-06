@@ -51,8 +51,8 @@ export default function Resume() {
               <span className="text-brandYellow">competências</span>.
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">
-              Seis anos entre câmera, edição e direção de arte. Uma trajetória
-              construída na prática, do set ao feed.
+              Seis anos entre escrita, edição e mão na massa. Uma trajetória
+              construída na prática, com diferentes clientes.
             </p>
           </div>
 
@@ -106,9 +106,18 @@ export default function Resume() {
                 <p className="text-xs font-bold uppercase tracking-wide text-ink/60">
                   {job.company} • {job.location}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-ink/60">
-                  {job.description}
-                </p>
+                {job.description && (
+                  <p className="mt-2 text-sm leading-relaxed text-ink/60">
+                    {job.description}
+                  </p>
+                )}
+                {job.bullets && (
+                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink/60">
+                    {job.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
               </article>
             ))}
           </div>

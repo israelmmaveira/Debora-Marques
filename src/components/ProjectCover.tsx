@@ -73,7 +73,7 @@ export function ProjectCover({ project, className = 'aspect-[4/3]' }: ProjectCov
       <span
         className={`absolute left-5 top-5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] backdrop-blur ${palette.chip}`}
       >
-        {project.year}
+        {project.coverPeriod}
       </span>
       <span className="absolute bottom-5 left-5 font-display text-2xl font-extrabold uppercase leading-none tracking-tight sm:text-3xl">
         {project.cover.label}

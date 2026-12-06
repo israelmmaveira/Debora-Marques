@@ -1,7 +1,7 @@
 # Débora Marques — Portfólio
 
-Site de portfólio de **Débora Marques** (videomaker e designer visual), com estética
-editorial maximalista, mockups de reels e conteúdo centralizado para edição.
+Site de portfólio de **Débora Marques** (designer, social media e videomaker mobile),
+com estética editorial maximalista, mockups de reels e conteúdo centralizado para edição.
 
 **Site publicado:** https://israelmmaveira.github.io/debolinha/
 
