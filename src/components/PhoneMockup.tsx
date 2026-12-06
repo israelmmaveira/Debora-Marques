@@ -1,6 +1,7 @@
 import { Play } from 'lucide-react'
 import type { VideoItem } from '../data/portfolio'
 import { asset } from '../lib/assets'
+import { ReelUiOverlay } from './ReelUiOverlay'
 
 interface PhoneMockupProps {
   reel: VideoItem
@@ -59,6 +60,7 @@ export function PhoneMockup({
                 tabIndex={-1}
                 className="pointer-events-none h-full w-full object-cover"
               />
+              <ReelUiOverlay />
             </span>
             <img
               src={asset(reel.previewFrameUrl)}
