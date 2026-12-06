@@ -41,10 +41,10 @@ export function PhoneMockup({
             <span
               className="absolute overflow-hidden bg-ink"
               style={{
-                left: '2.7%',
-                top: '2.1%',
-                width: '94.6%',
-                height: '95.8%',
+                left: '5.1%',
+                top: '3.6%',
+                width: '89.8%',
+                height: '92.8%',
                 borderRadius: '9.5% / 4.75%',
               }}
             >
