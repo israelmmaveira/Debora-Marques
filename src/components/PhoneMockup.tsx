@@ -19,6 +19,7 @@ export function PhoneMockup({
   className = '',
 }: PhoneMockupProps) {
   const onDark = tone === 'dark'
+  const hasVideoPreview = Boolean(reel.previewVideoUrl && reel.previewFrameUrl)
 
   return (
     <button
@@ -34,13 +35,48 @@ export function PhoneMockup({
             onDark ? 'bg-black/45' : 'bg-ink/35'
           }`}
         />
-        <img
-          src={asset(reel.thumbUrl)}
-          alt=""
-          loading="eager"
-          decoding="async"
-          className="mockup-shadow relative w-full transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.015]"
-        />
+        {hasVideoPreview ? (
+          <span className="relative block aspect-[527/1101] w-full transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.015]">
+            <span
+              className="absolute overflow-hidden bg-ink"
+              style={{
+                left: '2.7%',
+                top: '2.1%',
+                width: '94.6%',
+                height: '95.8%',
+                borderRadius: '9.5% / 4.75%',
+              }}
+            >
+              <video
+                src={asset(reel.previewVideoUrl)}
+                poster={reel.previewPosterUrl ? asset(reel.previewPosterUrl) : undefined}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+                tabIndex={-1}
+                className="pointer-events-none h-full w-full object-cover"
+              />
+            </span>
+            <img
+              src={asset(reel.previewFrameUrl)}
+              alt=""
+              loading="eager"
+              decoding="async"
+              className="mockup-shadow absolute inset-0 h-full w-full object-contain"
+            />
+          </span>
+        ) : (
+          <img
+            src={asset(reel.thumbUrl)}
+            alt=""
+            loading="eager"
+            decoding="async"
+            className="mockup-shadow relative w-full transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.015]"
+          />
+        )}
         <span
           aria-hidden="true"
           className="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-white/90 text-brandRed opacity-0 shadow-xl backdrop-blur transition-all duration-300 group-hover:opacity-100"

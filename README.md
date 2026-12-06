@@ -47,6 +47,10 @@ Em `showreel` e em `videoSectors[].reels[]`, preencha `videoUrl` com:
 
 Com `videoUrl: null`, o modal mostra o preview com o mockup do reel.
 
+Para exibir um vídeo direto no mockup do card (em vez da imagem estática),
+preencha também `previewVideoUrl` (arquivo `.mp4`/`.webm`), `previewFrameUrl`
+(moldura com a tela transparente) e `previewPosterUrl`.
+
 ### Currículo em PDF
 
 Coloque o PDF em `public/` (ex.: `public/cv.pdf`) e ajuste:

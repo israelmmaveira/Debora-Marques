@@ -1,4 +1,5 @@
 import type { VideoItem } from '../data/portfolio'
+import { asset } from '../lib/assets'
 import { resolveVideoSource } from '../lib/media'
 import { Play } from 'lucide-react'
 import { GraphicSticker } from './GraphicSticker'
@@ -13,7 +14,7 @@ export function VideoPlayer({ video }: VideoPlayerProps) {
   if (source?.type === 'file') {
     return (
       <video
-        src={source.src}
+        src={asset(source.src)}
         controls
         autoPlay
         playsInline

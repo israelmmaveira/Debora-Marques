@@ -79,6 +79,12 @@ export interface VideoItem {
   thumbUrl: string
   /** Cole aqui a URL do YouTube, Vimeo ou um arquivo .mp4. `null` mostra o preview animado. */
   videoUrl: string | null
+  /** Vídeo curto, mudo e em loop exibido diretamente no mockup do card. */
+  previewVideoUrl?: string | null
+  /** Moldura com a tela transparente, sobreposta ao preview em vídeo. */
+  previewFrameUrl?: string | null
+  /** Poster exibido antes do preview em vídeo carregar. */
+  previewPosterUrl?: string | null
   description: string
 }
 
@@ -424,9 +430,12 @@ export const videoSectors: VideoSector[] = [
       {
         id: 301,
         title: 'Oficina',
-        duration: '00:35',
+        duration: '00:13',
         thumbUrl: '/reels/ruda-1.webp',
-        videoUrl: null,
+        videoUrl: '/reels/ruda-1.mp4',
+        previewVideoUrl: '/reels/ruda-1.mp4',
+        previewFrameUrl: '/reels/ruda-1-frame.webp',
+        previewPosterUrl: '/reels/ruda-1-poster.webp',
         description:
           'Registro da oficina com depoimentos, planos de detalhe e som ambiente.',
       },

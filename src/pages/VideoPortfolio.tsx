@@ -61,6 +61,9 @@ export default function VideoPortfolio() {
   }
 
   const isShowreel = selected?.id === 0
+  const isPortraitVideo = Boolean(
+    selected?.videoUrl && /\.(mp4|webm|ogg|mov)$/i.test(selected.videoUrl),
+  )
 
   return (
     <PageTransition>
@@ -195,9 +198,13 @@ export default function VideoPortfolio() {
           title={selected.title}
           description={selected.description}
           visualClassName={
-            isShowreel || selected.videoUrl
+            isShowreel
               ? 'aspect-video'
-              : 'aspect-[4/5] p-6 sm:aspect-[16/10] sm:p-8'
+              : isPortraitVideo
+                ? 'h-[60vh] max-h-[640px]'
+                : selected.videoUrl
+                  ? 'aspect-video'
+                  : 'aspect-[4/5] p-6 sm:aspect-[16/10] sm:p-8'
           }
           visual={
             isShowreel || selected.videoUrl ? (
