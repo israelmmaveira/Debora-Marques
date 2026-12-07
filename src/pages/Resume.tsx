@@ -179,7 +179,7 @@ export default function Resume() {
               className="absolute -right-10 -top-10 w-40 text-ink opacity-20"
               rotate={10}
             />
-            <div className="relative flex flex-1 flex-col justify-between gap-5">
+            <div className="relative flex flex-col gap-5">
               <div className="flex items-center gap-4">
                 <MaximalistIcon variant="red" size="md">
                   <Wrench strokeWidth={2.2} />
@@ -191,11 +191,11 @@ export default function Resume() {
                   Ferramentas
                 </h2>
               </div>
-              <ul className="grid grid-cols-1 gap-1.5">
+              <ul className="flex flex-wrap gap-2.5">
                 {tools.map((tool) => (
                   <li
                     key={tool}
-                    className="flex h-9 items-center justify-center whitespace-nowrap rounded-full border border-ink/15 bg-ink px-4 text-center text-base font-extrabold text-cream sm:text-lg"
+                    className="whitespace-nowrap rounded-full border border-ink/15 bg-ink px-4 py-1.5 text-sm font-bold text-cream"
                   >
                     {tool}
                   </li>
