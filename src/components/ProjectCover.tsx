@@ -37,39 +37,49 @@ interface ProjectCoverProps {
   className?: string
 }
 
-/** Capa gráfica gerada com os elementos maximalistas da marca. */
+/** Capa do projeto: imagem de fundo suave + adesivo opcional e metadados. */
 export function ProjectCover({ project, className = 'aspect-[4/3]' }: ProjectCoverProps) {
   const palette = palettes[project.cover.accent]
-
-  if (project.coverUrl) {
-    return (
-      <div className={`relative overflow-hidden ${className}`}>
-        <img
-          src={asset(project.coverUrl)}
-          alt={`Capa do projeto ${project.title}`}
-          loading="lazy"
-          className="h-full w-full object-cover"
-        />
-      </div>
-    )
-  }
+  const hasImage = Boolean(project.coverUrl)
 
   return (
     <div
       className={`relative flex items-center justify-center overflow-hidden ${palette.background} ${palette.text} ${className}`}
     >
-      <span aria-hidden="true" className="paper-grid absolute inset-0 opacity-20" />
-      <span
-        aria-hidden="true"
-        className={`absolute h-[78%] w-[78%] rounded-full border ${palette.ring}`}
-      />
-      <GraphicSticker
-        name={project.cover.sticker}
-        rotate={-8}
-        className={`relative w-[58%] drop-shadow-2xl transition-transform duration-500 group-hover:rotate-0 group-hover:scale-105 ${
-          project.cover.sticker === 'lips' ? 'w-[68%]' : ''
-        }`}
-      />
+      {hasImage ? (
+        <>
+          <img
+            src={asset(project.coverUrl)}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover opacity-20"
+          />
+          {project.cover.showSticker && (
+            <GraphicSticker
+              name={project.cover.sticker}
+              rotate={-8}
+              className="relative z-[1] w-[20%] drop-shadow-2xl transition-transform duration-500 group-hover:rotate-0 group-hover:scale-105"
+            />
+          )}
+        </>
+      ) : (
+        <>
+          <span aria-hidden="true" className="paper-grid absolute inset-0 opacity-20" />
+          <span
+            aria-hidden="true"
+            className={`absolute h-[78%] w-[78%] rounded-full border ${palette.ring}`}
+          />
+          <GraphicSticker
+            name={project.cover.sticker}
+            rotate={-8}
+            className={`relative w-[58%] drop-shadow-2xl transition-transform duration-500 group-hover:rotate-0 group-hover:scale-105 ${
+              project.cover.sticker === 'lips' ? 'w-[68%]' : ''
+            }`}
+          />
+        </>
+      )}
+
       <span
         className={`absolute left-5 top-5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] backdrop-blur ${palette.chip}`}
       >

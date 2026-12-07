@@ -34,7 +34,7 @@ Todo o conteúdo está centralizado em **`src/data/portfolio.ts`**:
 | `profile` | nome, cargo, cidade, bio, e-mail, WhatsApp, LinkedIn, métricas |
 | `specialties` | os 4 cards de especialidade da home |
 | `experience` / `education` / `certifications` / `tools` | currículo |
-| `designProjects` | portfólio de design (`coverUrl` substitui a capa gráfica) |
+| `designProjects` | portfólio de design (`coverUrl` é a imagem de capa e `caseStudy` alimenta a página do projeto) |
 | `showreel` / `videoSectors` | showreel e reels organizados por setor |
 
 ### Vídeos
@@ -74,6 +74,7 @@ Sem `cvUrl`, o botão exibe um aviso de que o PDF está em breve.
 | `/` | Sobre Mim |
 | `/curriculo` | Currículo |
 | `/design` | Portfólio de Design |
+| `/design/:slug` | Estudo de caso do projeto |
 | `/videomaker` | Portfólio Videomaker |
 
 ## Deploy

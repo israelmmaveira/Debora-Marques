@@ -10,6 +10,7 @@ import { UIProvider } from './context/UIContext'
 import Home from './pages/Home'
 import Resume from './pages/Resume'
 import DesignPortfolio from './pages/DesignPortfolio'
+import DesignProjectPage from './pages/DesignProjectPage'
 import VideoPortfolio from './pages/VideoPortfolio'
 
 function AnimatedRoutes() {
@@ -21,6 +22,7 @@ function AnimatedRoutes() {
         <Route path="/" element={<Home />} />
         <Route path="/curriculo" element={<Resume />} />
         <Route path="/design" element={<DesignPortfolio />} />
+        <Route path="/design/:slug" element={<DesignProjectPage />} />
         <Route path="/videomaker" element={<VideoPortfolio />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

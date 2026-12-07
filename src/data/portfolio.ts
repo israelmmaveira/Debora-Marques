@@ -55,21 +55,33 @@ export interface ProjectCover {
   accent: Accent
   sticker: StickerName
   label: string
+  /** Exibe o adesivo gráfico por cima da imagem de capa. */
+  showSticker?: boolean
+}
+
+export interface DesignCaseStudy {
+  title: string
+  subtitle: string
+  description: string
+  galleryUrl: string
+  galleryAlt: string
 }
 
 export interface DesignProject {
   id: number
   title: string
+  slug: string
   category: DesignCategory
   tag: string
   year: string
   /** Período exibido no selo da capa (ex.: "2022 - 2026"). */
   coverPeriod: string
-  /** Se preenchido, substitui a capa gráfica gerada. */
+  /** Imagem de fundo da capa, aplicada em 20% de opacidade sobre a paleta. */
   coverUrl: string | null
   cover: ProjectCover
   description: string
   deliverables: string[]
+  caseStudy: DesignCaseStudy
 }
 
 export interface PreviewFrame {
@@ -270,25 +282,35 @@ export const designProjects: DesignProject[] = [
   {
     id: 1,
     title: 'Ancestrar — Conteúdo',
+    slug: 'ancestrar',
     category: 'producao',
     tag: 'Produção de conteúdo',
     year: '2026',
     coverPeriod: '2022 - 2026',
-    coverUrl: null,
+    coverUrl: '/projects/ancestrar-cover.webp',
     cover: { accent: 'blue', sticker: 'lips', label: 'Ancestrar' },
     description:
       'Criação de conteúdo para marca de joias autorais, unindo fotografia de produto, design e um feed com assinatura própria.',
     deliverables: ['Conteúdo para redes', 'Fotografia de produto', 'Design gráfico', 'Feed'],
+    caseStudy: {
+      title: 'Ancestrar',
+      subtitle: 'Design, edição, bastidores e experimentos de formato.',
+      description: 'Do ancestral ao moderno: loja de acessórios de terreiro.',
+      galleryUrl: '/projects/ancestrar-gallery.webp',
+      galleryAlt:
+        'Galeria do projeto Ancestrar com peças de conteúdo para redes sociais',
+    },
   },
   {
     id: 2,
     title: 'Projeto Samba da Meia Noite — Conteúdo',
+    slug: 'samba-da-meia-noite',
     category: 'producao',
     tag: 'Produção de conteúdo',
     year: '2025',
     coverPeriod: '2022',
-    coverUrl: null,
-    cover: { accent: 'yellow', sticker: 'sun', label: 'Samba' },
+    coverUrl: '/projects/samba-cover.webp',
+    cover: { accent: 'yellow', sticker: 'sun', label: 'Samba', showSticker: true },
     description:
       'Produção de conteúdo para o projeto cultural, com cobertura de rodas, criação de peças gráficas para projetos de lei de incentivo.',
     deliverables: [
@@ -297,56 +319,107 @@ export const designProjects: DesignProject[] = [
       'Conteúdo para redes',
       'Projetos de lei de incentivo',
     ],
+    caseStudy: {
+      title: 'Samba da Meia Noite',
+      subtitle: 'Criação de conteúdo para o Instagram.',
+      description:
+        'Grupo de samba de roda de Belo Horizonte que, desde 2012, promove cultura preta, popular e acessível.',
+      galleryUrl: '/projects/samba-gallery.webp',
+      galleryAlt:
+        'Galeria do projeto Samba da Meia Noite com cartazes e peças para redes sociais',
+    },
   },
   {
     id: 3,
     title: 'Metá Documentário - Identidade Visual',
+    slug: 'meta-documentario',
     category: 'id-visual',
     tag: 'ID Visual',
     year: '2025',
     coverPeriod: '2025 - 2026',
-    coverUrl: null,
+    coverUrl: '/projects/meta-cover.webp',
     cover: { accent: 'green', sticker: 'flower', label: 'Metá' },
     description:
       'Desenvolvimento de identidade visual para projeto de criação documental sobre pessoas dissidentes de gênero nas religiões de matriz africana.',
     deliverables: ['Identidade visual', 'Direção de arte', 'Aplicações', 'Manual de marca'],
+    caseStudy: {
+      title: 'Metá Documentário',
+      subtitle: 'Produção de conteúdo e identidade visual.',
+      description:
+        'Roteiro para documentário sobre pessoas dissidentes de gênero nas religiões de matriz africana. Pessoas LGBTQIAPN+, especialmente pessoas trans.',
+      galleryUrl: '/projects/meta-gallery.webp',
+      galleryAlt:
+        'Galeria do projeto Metá Documentário com identidade visual e posts para redes sociais',
+    },
   },
   {
     id: 4,
     title: 'Psicanalista Dr. Luis Stoppiello - Identidade Visual',
+    slug: 'dr-luis-stoppiello',
     category: 'id-visual',
     tag: 'ID Visual',
     year: '2025',
     coverPeriod: '2025 - 2026',
-    coverUrl: null,
+    coverUrl: '/projects/dr-luis-cover.webp',
     cover: { accent: 'red', sticker: 'lips', label: 'Dr. Luis Stoppiello' },
     description: 'Projeto de identidade visual para psicanalista argentino.',
     deliverables: ['Identidade visual', 'Logo', 'Aplicações', 'Manual de marca'],
+    caseStudy: {
+      title: 'Dr. Luis Stoppiello',
+      subtitle: 'Produção de conteúdo e identidade visual.',
+      description: 'Projeto de identidade visual para psicanalista argentino.',
+      galleryUrl: '/projects/dr-luis-gallery.webp',
+      galleryAlt:
+        'Galeria do projeto Dr. Luis Stoppiello com identidade visual e aplicações da marca',
+    },
   },
   {
     id: 5,
     title: 'Projeto Viva Música - Identidade Visual',
+    slug: 'viva-musica',
     category: 'id-visual',
     tag: 'ID Visual',
     year: '2026',
     coverPeriod: '2022',
-    coverUrl: null,
+    coverUrl: '/projects/viva-cover.webp',
     cover: { accent: 'yellow', sticker: 'eye', label: 'Viva Música' },
     description:
       'Criação de identidade visual e peças gráficas para projeto de show musical e sonorização.',
     deliverables: ['Identidade visual', 'Peças gráficas', 'Aplicações', 'Comunicação do projeto'],
+    caseStudy: {
+      title: 'Projeto Viva Música',
+      subtitle: 'Criação de conteúdo para o Instagram.',
+      description: 'Aulas de percussão, shows e serviços de sonorização.',
+      galleryUrl: '/projects/viva-gallery.webp',
+      galleryAlt:
+        'Galeria do projeto Viva Música com posts e peças de conteúdo para redes sociais',
+    },
   },
   {
     id: 6,
     title: 'Agência Digital Experience — Conteúdo',
+    slug: 'agencia-digital-experience',
     category: 'producao',
     tag: 'Produção de conteúdo',
     year: '2024',
     coverPeriod: '2020 - 2021',
-    coverUrl: null,
-    cover: { accent: 'blue', sticker: 'flower', label: 'Agência Digital Ex.' },
+    coverUrl: '/projects/agencia-cover.webp',
+    cover: {
+      accent: 'blue',
+      sticker: 'flower',
+      label: 'Agência Digital Ex.',
+      showSticker: true,
+    },
     description: 'Produção de conteúdo para agência de marketing digital.',
     deliverables: ['Planejamento', 'Calendário editorial', 'Design gráfico', 'Edição de vídeo'],
+    caseStudy: {
+      title: 'Agência Digital Experience',
+      subtitle: 'Produção de conteúdo como designer e social media.',
+      description: 'Conduzida para diversos clientes de diferentes nichos.',
+      galleryUrl: '/projects/agencia-gallery.webp',
+      galleryAlt:
+        'Galeria do projeto Agência Digital Experience com posts e peças para redes sociais',
+    },
   },
 ]
 
