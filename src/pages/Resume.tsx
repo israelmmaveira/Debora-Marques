@@ -136,8 +136,11 @@ export default function Resume() {
           </div>
         </section>
 
-        <div className="space-y-6 lg:col-span-5">
-          <section className="bento-card space-y-5 p-6 sm:p-8" aria-labelledby="resume-education">
+        <div className="flex flex-col gap-6 lg:col-span-5 lg:h-full">
+          <section
+            className="bento-card shrink-0 space-y-5 p-6 sm:p-8"
+            aria-labelledby="resume-education"
+          >
             <div className="flex items-center gap-4">
               <MaximalistIcon variant="green" size="md">
                 <GraduationCap strokeWidth={2.2} />
@@ -168,7 +171,7 @@ export default function Resume() {
           </section>
 
           <section
-            className="relative overflow-hidden rounded-[2rem] border border-ink/10 bg-brandYellow p-6 shadow-soft-bento sm:p-8"
+            className="relative flex flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-brandYellow p-6 shadow-soft-bento sm:p-8 lg:flex-1"
             aria-labelledby="resume-tools"
           >
             <GraphicSticker
@@ -176,27 +179,29 @@ export default function Resume() {
               className="absolute -right-10 -top-10 w-40 text-ink opacity-20"
               rotate={10}
             />
-            <div className="relative flex items-center gap-4">
-              <MaximalistIcon variant="red" size="md">
-                <Wrench strokeWidth={2.2} />
-              </MaximalistIcon>
-              <h2
-                id="resume-tools"
-                className="font-display text-2xl font-extrabold text-ink"
-              >
-                Ferramentas
-              </h2>
-            </div>
-            <ul className="relative mt-5 flex flex-wrap gap-2">
-              {tools.map((tool) => (
-                <li
-                  key={tool}
-                  className="rounded-full border border-ink/15 bg-ink px-3.5 py-1.5 text-[11px] font-bold text-cream"
+            <div className="relative flex flex-1 flex-col justify-between gap-5">
+              <div className="flex items-center gap-4">
+                <MaximalistIcon variant="red" size="md">
+                  <Wrench strokeWidth={2.2} />
+                </MaximalistIcon>
+                <h2
+                  id="resume-tools"
+                  className="font-display text-2xl font-extrabold text-ink"
                 >
-                  {tool}
-                </li>
-              ))}
-            </ul>
+                  Ferramentas
+                </h2>
+              </div>
+              <ul className="flex flex-wrap gap-2">
+                {tools.map((tool) => (
+                  <li
+                    key={tool}
+                    className="rounded-full border border-ink/15 bg-ink px-3.5 py-1.5 text-[11px] font-bold text-cream"
+                  >
+                    {tool}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         </div>
       </div>
