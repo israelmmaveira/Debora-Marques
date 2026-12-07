@@ -117,7 +117,8 @@ export default function Resume() {
                   {job.role}
                 </h3>
                 <p className="text-xs font-bold uppercase tracking-wide text-ink/60">
-                  {job.company} • {job.location}
+                  {job.company}
+                  {job.location ? ` • ${job.location}` : ''}
                 </p>
                 {job.description && (
                   <p className="mt-2 text-sm leading-relaxed text-ink/60">
@@ -136,7 +137,7 @@ export default function Resume() {
           </div>
         </section>
 
-        <div className="flex flex-col gap-6 lg:col-span-5 lg:h-full">
+        <div className="flex flex-col gap-6 lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
           <section
             className="bento-card shrink-0 space-y-5 p-6 sm:p-8"
             aria-labelledby="resume-education"
@@ -171,7 +172,7 @@ export default function Resume() {
           </section>
 
           <section
-            className="relative flex flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-brandYellow p-6 shadow-soft-bento sm:p-8 lg:flex-1"
+            className="relative flex flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-brandYellow p-6 shadow-soft-bento sm:p-8"
             aria-labelledby="resume-tools"
           >
             <GraphicSticker

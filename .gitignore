@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+.fuse_hidden*
 
 # Editor directories and files
 .vscode/*
