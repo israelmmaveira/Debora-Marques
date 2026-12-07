@@ -191,11 +191,11 @@ export default function Resume() {
                   Ferramentas
                 </h2>
               </div>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {tools.map((tool) => (
                   <li
                     key={tool}
-                    className="rounded-full border border-ink/15 bg-ink px-3.5 py-1.5 text-[11px] font-bold text-cream"
+                    className="flex items-center justify-center rounded-full border border-ink/15 bg-ink px-4 py-3 text-center text-base font-extrabold text-cream sm:text-lg lg:text-xl"
                   >
                     {tool}
                   </li>
