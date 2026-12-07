@@ -241,6 +241,25 @@ export const tools: string[] = [
   'Figma',
 ]
 
+export interface Certification {
+  title: string
+  issuer: string
+  inProgress?: boolean
+}
+
+export const certifications: Certification[] = [
+  { title: 'Design na empresa', issuer: 'Sebrae' },
+  { title: 'Curso Marketing Digital', issuer: 'Sebrae' },
+  { title: 'Curso SEO básico', issuer: 'Mirago Marketing Digital' },
+  { title: 'Curso Copywriting', issuer: 'Rock University' },
+  { title: 'IA + UX', issuer: 'UX Unicórnio', inProgress: true },
+  {
+    title: 'Comunicação inclusiva para sociedade e negócios',
+    issuer: 'EBAC',
+  },
+  { title: 'Curso Figma', issuer: 'Felipe Santana' },
+]
+
 export const designCategories: { value: DesignCategory | 'todos'; label: string }[] = [
   { value: 'todos', label: 'Todos' },
   { value: 'id-visual', label: 'ID Visual' },

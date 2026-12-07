@@ -1,10 +1,23 @@
-import { Briefcase, Download, GraduationCap, Wrench } from 'lucide-react'
+import {
+  Award,
+  BadgeCheck,
+  Briefcase,
+  Download,
+  GraduationCap,
+  Wrench,
+} from 'lucide-react'
 import { PageTransition } from '../components/PageTransition'
 import { MaximalistIcon } from '../components/MaximalistIcon'
 import { GraphicSticker } from '../components/GraphicSticker'
 import { ContactBanner } from '../components/ContactBanner'
 import { useUI } from '../context/UIContext'
-import { education, experience, profile, tools } from '../data/portfolio'
+import {
+  certifications,
+  education,
+  experience,
+  profile,
+  tools,
+} from '../data/portfolio'
 import type { Accent } from '../data/portfolio'
 
 const markerStyles: Record<Accent, string> = {
@@ -187,6 +200,59 @@ export default function Resume() {
           </section>
         </div>
       </div>
+
+      <section
+        className="bento-card p-6 sm:p-8"
+        aria-labelledby="resume-certifications"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <MaximalistIcon variant="red" size="md">
+              <Award strokeWidth={2.2} />
+            </MaximalistIcon>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink/60">
+                Aprendizado contínuo
+              </p>
+              <h2
+                id="resume-certifications"
+                className="font-display text-2xl font-extrabold text-ink"
+              >
+                Certificações
+              </h2>
+            </div>
+          </div>
+          <span className="rounded-full border border-ink/10 bg-cream px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
+            {certifications.length} certificações
+          </span>
+        </div>
+
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {certifications.map((certification) => (
+            <li
+              key={certification.title}
+              className="flex items-start gap-3 rounded-2xl border border-ink/10 bg-cream p-4"
+            >
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-brandRed ring-1 ring-ink/10">
+                <BadgeCheck className="h-4 w-4" strokeWidth={2.4} />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-display text-sm font-extrabold leading-snug text-ink">
+                  {certification.title}
+                </span>
+                <span className="mt-0.5 flex flex-wrap items-center gap-2 text-xs font-semibold text-ink/60">
+                  {certification.issuer}
+                  {certification.inProgress && (
+                    <span className="rounded-full bg-brandYellow px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-[0.12em] text-ink">
+                      Em curso
+                    </span>
+                  )}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <ContactBanner />
     </PageTransition>

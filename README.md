@@ -33,7 +33,7 @@ Todo o conteúdo está centralizado em **`src/data/portfolio.ts`**:
 | --- | --- |
 | `profile` | nome, cargo, cidade, bio, e-mail, WhatsApp, LinkedIn, métricas |
 | `specialties` | os 4 cards de especialidade da home |
-| `experience` / `education` / `tools` | currículo |
+| `experience` / `education` / `certifications` / `tools` | currículo |
 | `designProjects` | portfólio de design (`coverUrl` substitui a capa gráfica) |
 | `showreel` / `videoSectors` | showreel e reels organizados por setor |
 
