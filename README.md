@@ -12,7 +12,7 @@ Vite + React 19 + TypeScript + Tailwind CSS + Framer Motion + Lucide.
 ## Rodar o projeto
 
 ```bash
-cd site
+cd portifolio
 npm install
 npm run dev
 ```
@@ -20,10 +20,32 @@ npm run dev
 Abra `http://localhost:5173`.
 
 ```bash
-npm run build     # TypeScript + build de produção em dist/
-npm run preview   # serve o build localmente
-npm run lint      # oxlint
+npm run build       # TypeScript + build de produção em dist/ (GitHub Pages)
+npm run preview     # serve o build localmente
+npm run lint        # oxlint
 ```
+
+## Hospedagem local
+
+Para gerar uma versão de produção na subpasta `site/` e servir em
+`http://localhost:8080/`:
+
+```bash
+npm run serve:local
+```
+
+O `site/` é gerado pelo comando e ignorado pelo Git. A base do build local é `/`,
+porque a própria pasta `site/` é a raiz do servidor. Para apenas regerar o build
+ou reiniciar o servidor:
+
+```bash
+npm run build:local
+npm run host:local
+```
+
+O servidor local já faz o fallback das rotas do site para `index.html`. Se for
+servir o `site/` com Apache, Nginx ou outro servidor, configure o fallback das
+rotas para `index.html` e use `site/` como raiz do site.
 
 ## Onde editar
 

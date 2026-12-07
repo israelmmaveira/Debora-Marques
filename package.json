@@ -6,6 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:local": "tsc -b && vite build --base / --outDir site",
+    "host:local": "vite preview --outDir site --base / --host 127.0.0.1 --port 8080 --strictPort --bypass-lock",
+    "serve:local": "npm run build:local && npm run host:local",
     "lint": "oxlint",
     "preview": "vite preview"
   },
