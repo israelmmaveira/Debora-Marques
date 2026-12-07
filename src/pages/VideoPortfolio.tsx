@@ -7,6 +7,7 @@ import { SectionHeading } from '../components/SectionHeading'
 import { PhoneMockup } from '../components/PhoneMockup'
 import { GraphicSticker } from '../components/GraphicSticker'
 import { ContactBanner } from '../components/ContactBanner'
+import { ShowreelLightbox } from '../components/ShowreelLightbox'
 import { showreel, videoSectors } from '../data/portfolio'
 import { asset } from '../lib/assets'
 import type { SectorBackground, StickerName, VideoItem } from '../data/portfolio'
@@ -54,13 +55,16 @@ const sectorStyles: Record<
 export default function VideoPortfolio() {
   const [selected, setSelected] = useState<VideoItem | null>(null)
   const [modalOpen, setModalOpen] = useState(false)
+  const [showreelOpen, setShowreelOpen] = useState(false)
 
   const openVideo = (video: VideoItem) => {
     setSelected(video)
     setModalOpen(true)
   }
 
-  const isShowreel = selected?.id === 0
+  const isPortraitVideo = Boolean(
+    selected?.videoUrl && /\.(mp4|webm|ogg|mov)$/i.test(selected.videoUrl),
+  )
 
   return (
     <PageTransition>
@@ -77,7 +81,7 @@ export default function VideoPortfolio() {
               Audiovisual mobile
             </span>
             <h1 className="display-tight mt-4 text-4xl text-balance sm:text-5xl lg:text-6xl">
-              Portfólio <span className="text-brandYellow">videomaker</span>.
+              Portfólio <span className="text-brandYellow">videomaker mobile</span>.
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">
               Reels, coberturas e conteúdo organizados por setor. Produto, cultura,
@@ -94,14 +98,20 @@ export default function VideoPortfolio() {
 
       <button
         type="button"
-        onClick={() => openVideo(showreel)}
+        onClick={() => setShowreelOpen(true)}
         className="group relative w-full overflow-hidden rounded-[2.5rem] bg-grad-deep text-left shadow-soft-bento"
       >
-        <img
-          src={asset(showreel.thumbUrl)}
-          alt=""
+        <video
+          src={asset(showreel.previewVideoUrl ?? showreel.videoUrl)}
+          poster={asset(showreel.thumbUrl)}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity transition-transform duration-700 group-hover:scale-105"
+          tabIndex={-1}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40 transition-transform duration-700 group-hover:scale-105"
         />
         <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent" />
 
@@ -190,17 +200,19 @@ export default function VideoPortfolio() {
         <MediaModal
           open={modalOpen}
           onClose={() => setModalOpen(false)}
-          tag={isShowreel ? 'Showreel' : 'Reel'}
+          tag="Reel"
           meta={`Duração: ${selected.duration}`}
           title={selected.title}
           description={selected.description}
           visualClassName={
-            isShowreel || selected.videoUrl
-              ? 'aspect-video'
-              : 'aspect-[4/5] p-6 sm:aspect-[16/10] sm:p-8'
+            isPortraitVideo
+              ? 'h-[60vh] max-h-[640px]'
+              : selected.videoUrl
+                ? 'aspect-video'
+                : 'aspect-[4/5] p-6 sm:aspect-[16/10] sm:p-8'
           }
           visual={
-            isShowreel || selected.videoUrl ? (
+            selected.videoUrl ? (
               <VideoPlayer video={selected} />
             ) : (
               <div className="flex h-full w-full items-center justify-center gap-7">
@@ -229,6 +241,12 @@ export default function VideoPortfolio() {
           }
         />
       )}
+
+      <ShowreelLightbox
+        open={showreelOpen}
+        video={showreel}
+        onClose={() => setShowreelOpen(false)}
+      />
 
       <ContactBanner />
     </PageTransition>

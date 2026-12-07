@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight,
   ArrowUpRight,
   Clapperboard,
   MonitorSmartphone,
@@ -27,6 +26,12 @@ const specialtyIcons: Record<SpecialistIcon, LucideIcon> = {
 const marqueeWords = [
   'Vídeo',
   'Conteúdo',
+  'Criação',
+  'Identidade',
+  'Design',
+  'Reels',
+  'Vídeo',
+  'Conteúdo',
   'Direção',
   'Identidade',
   'Motion',
@@ -50,33 +55,39 @@ export default function Home() {
             </span>
 
             <h1 className="display-tight mt-6 text-[2.65rem] text-balance sm:text-6xl lg:text-[4.4rem]">
-              Vídeo que <span className="text-brandBlue">prende.</span>
-              <br />
-              Design que <span className="highlight">marca</span>.
+              Inovação também é solucionar o que já{' '}
+              <span className="highlight">existe</span>.
             </h1>
 
-            <p className="mt-4 max-w-xl font-display text-lg italic leading-snug text-brandBlue sm:text-2xl">
-              Conteúdo, direção e identidade com energia de verdade.
+            <p className="mt-4 max-w-xl font-display text-lg leading-snug text-brandBlue sm:text-2xl">
+              Conteúdo, design e vídeo mobile para comunicar de diferentes formas.
             </p>
 
             <p className="mt-6 max-w-xl text-sm leading-relaxed text-ink/65 sm:text-base">
-              Olá! Sou <strong className="font-bold text-ink">{profile.name}</strong>,{' '}
+              Sou <strong className="font-bold text-ink">{profile.name}</strong>,{' '}
               {profile.bio}
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                to="/videomaker"
-                className="flex items-center gap-2 rounded-full bg-brandBlue px-6 py-3 text-sm font-bold text-white shadow-icon-blue transition-all hover:bg-brandBlue-deep active:scale-95"
-              >
-                Ver reels
-                <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
-              </Link>
-              <Link
                 to="/design"
                 className="flex items-center gap-2 rounded-full border border-ink/15 bg-cream px-6 py-3 text-sm font-bold text-ink transition-all hover:border-brandBlue hover:text-brandBlue active:scale-95"
               >
-                Explorar design
+                Design
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
+              </Link>
+              <Link
+                to="/videomaker"
+                className="flex items-center gap-2 rounded-full border border-ink/15 bg-cream px-6 py-3 text-sm font-bold text-ink transition-all hover:border-brandBlue hover:text-brandBlue active:scale-95"
+              >
+                Videomaker
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
+              </Link>
+              <Link
+                to="/curriculo"
+                className="flex items-center gap-2 rounded-full border border-ink/15 bg-cream px-6 py-3 text-sm font-bold text-ink transition-all hover:border-brandBlue hover:text-brandBlue active:scale-95"
+              >
+                Currículo
                 <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
               </Link>
             </div>
@@ -84,9 +95,9 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink/10 pt-5 text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
               <span>{profile.city}</span>
               <span className="h-1 w-1 rounded-full bg-brandRed" />
-              <span>Direção de cena</span>
+              <span>design e criação de conteúdo</span>
               <span className="h-1 w-1 rounded-full bg-brandGreen" />
-              <span>Edição &amp; motion</span>
+              <span>captação e edição de vídeo</span>
             </div>
           </div>
         </div>
@@ -100,7 +111,7 @@ export default function Home() {
           />
           <div className="relative flex items-center justify-between gap-3">
             <span className="eyebrow border-white/20 bg-white/10 text-white">
-              Desde 2019
+              Desde 2020
             </span>
             <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/70">
               BH • MG
@@ -146,8 +157,8 @@ export default function Home() {
         <div className="flex w-max animate-marquee items-center gap-8 hover:[animation-play-state:paused]">
           {[0, 1].map((copy) => (
             <div key={copy} className="flex items-center gap-8">
-              {marqueeWords.map((word) => (
-                <span key={`${copy}-${word}`} className="flex items-center gap-8">
+              {marqueeWords.map((word, index) => (
+                <span key={`${copy}-${index}`} className="flex items-center gap-8">
                   <span className="font-display text-sm font-extrabold uppercase tracking-[0.2em] text-ink/70">
                     {word}
                   </span>
@@ -215,11 +226,11 @@ export default function Home() {
             Manifesto
           </span>
           <p className="display-tight mt-5 text-3xl text-balance sm:text-4xl lg:text-5xl">
-            “Não é sobre aparecer. É sobre{' '}
-            <span className="bg-ink px-1.5 text-brandYellow">ser lembrado</span>.”
+            “O design é tanto uma questão de identificar problemas quanto de{' '}
+            <span className="highlight">resolvê-los.”</span>
           </p>
           <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.18em] text-white/60 sm:text-xs">
-            Direção criativa • Conteúdo • Identidade
+            Bryan Lawson
           </p>
         </div>
       </section>

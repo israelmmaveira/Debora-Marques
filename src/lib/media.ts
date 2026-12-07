@@ -10,6 +10,12 @@ export function resolveVideoSource(url: string | null | undefined): VideoSource 
 
   const trimmed = url.trim()
 
+  if (trimmed.startsWith('/') || trimmed.startsWith('./') || trimmed.startsWith('../')) {
+    return filePattern.test(trimmed.split(/[?#]/)[0])
+      ? { type: 'file', src: trimmed }
+      : null
+  }
+
   try {
     const parsed = new URL(trimmed)
     const host = parsed.hostname.replace(/^www\./, '')

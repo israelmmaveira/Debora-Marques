@@ -1,30 +1,23 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { PageTransition } from '../components/PageTransition'
-import { MediaModal } from '../components/MediaModal'
 import { ProjectCover } from '../components/ProjectCover'
 import { SectionHeading } from '../components/SectionHeading'
 import { ContactBanner } from '../components/ContactBanner'
 import { designCategories, designProjects } from '../data/portfolio'
-import type { DesignCategory, DesignProject } from '../data/portfolio'
+import type { DesignCategory } from '../data/portfolio'
 
 type Filter = DesignCategory | 'todos'
 
 export default function DesignPortfolio() {
   const [filter, setFilter] = useState<Filter>('todos')
-  const [selected, setSelected] = useState<DesignProject | null>(null)
-  const [modalOpen, setModalOpen] = useState(false)
 
   const projects =
     filter === 'todos'
       ? designProjects
       : designProjects.filter((project) => project.category === filter)
-
-  const openProject = (project: DesignProject) => {
-    setSelected(project)
-    setModalOpen(true)
-  }
 
   return (
     <PageTransition>
@@ -86,9 +79,8 @@ export default function DesignPortfolio() {
               transition={{ duration: 0.24, ease: 'easeOut' }}
               className="group overflow-hidden rounded-[2rem] border border-ink/10 bg-white shadow-soft-bento transition-shadow hover:shadow-card"
             >
-              <button
-                type="button"
-                onClick={() => openProject(project)}
+              <Link
+                to={`/design/${project.slug}`}
                 className="flex h-full w-full flex-col text-left"
               >
                 <ProjectCover project={project} />
@@ -112,31 +104,18 @@ export default function DesignPortfolio() {
                   </div>
 
                   <div className="mt-5 flex items-center justify-between border-t border-ink/10 pt-4 text-xs font-bold text-brandBlue">
-                    <span>Ver estudo de caso</span>
+                    <span className="underline underline-offset-2">Ver mais</span>
                     <ArrowUpRight
                       className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                       strokeWidth={2.4}
                     />
                   </div>
                 </div>
-              </button>
+              </Link>
             </motion.article>
           ))}
         </AnimatePresence>
       </motion.div>
-
-      {selected && (
-        <MediaModal
-          open={modalOpen}
-          onClose={() => setModalOpen(false)}
-          tag={selected.tag}
-          meta={`Ano: ${selected.year}`}
-          title={selected.title}
-          description={selected.description}
-          deliverables={selected.deliverables}
-          visual={<ProjectCover project={selected} className="h-full w-full" />}
-        />
-      )}
 
       <ContactBanner />
     </PageTransition>

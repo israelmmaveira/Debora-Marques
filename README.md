@@ -1,7 +1,7 @@
 # Débora Marques — Portfólio
 
-Site de portfólio de **Débora Marques** (videomaker e designer visual), com estética
-editorial maximalista, mockups de reels e conteúdo centralizado para edição.
+Site de portfólio de **Débora Marques** (designer, social media e videomaker mobile),
+com estética editorial maximalista, mockups de reels e conteúdo centralizado para edição.
 
 **Site publicado:** https://israelmmaveira.github.io/debolinha/
 
@@ -33,8 +33,8 @@ Todo o conteúdo está centralizado em **`src/data/portfolio.ts`**:
 | --- | --- |
 | `profile` | nome, cargo, cidade, bio, e-mail, WhatsApp, LinkedIn, métricas |
 | `specialties` | os 4 cards de especialidade da home |
-| `experience` / `education` / `tools` | currículo |
-| `designProjects` | portfólio de design (`coverUrl` substitui a capa gráfica) |
+| `experience` / `education` / `certifications` / `tools` | currículo |
+| `designProjects` | portfólio de design (`coverUrl` é a imagem de capa e `caseStudy` alimenta a página do projeto) |
 | `showreel` / `videoSectors` | showreel e reels organizados por setor |
 
 ### Vídeos
@@ -46,6 +46,10 @@ Em `showreel` e em `videoSectors[].reels[]`, preencha `videoUrl` com:
 - URL direta de um `.mp4` / `.webm`
 
 Com `videoUrl: null`, o modal mostra o preview com o mockup do reel.
+
+Para exibir um vídeo direto no mockup do card (em vez da imagem estática),
+preencha também `previewVideoUrl` (arquivo `.mp4`/`.webm`), `previewFrameUrl`
+(moldura com a tela transparente) e `previewPosterUrl`.
 
 ### Currículo em PDF
 
@@ -70,6 +74,7 @@ Sem `cvUrl`, o botão exibe um aviso de que o PDF está em breve.
 | `/` | Sobre Mim |
 | `/curriculo` | Currículo |
 | `/design` | Portfólio de Design |
+| `/design/:slug` | Estudo de caso do projeto |
 | `/videomaker` | Portfólio Videomaker |
 
 ## Deploy

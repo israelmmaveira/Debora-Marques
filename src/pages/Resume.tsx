@@ -1,10 +1,23 @@
-import { Briefcase, Download, GraduationCap, Wrench } from 'lucide-react'
+import {
+  Award,
+  BadgeCheck,
+  Briefcase,
+  Download,
+  GraduationCap,
+  Wrench,
+} from 'lucide-react'
 import { PageTransition } from '../components/PageTransition'
 import { MaximalistIcon } from '../components/MaximalistIcon'
 import { GraphicSticker } from '../components/GraphicSticker'
 import { ContactBanner } from '../components/ContactBanner'
 import { useUI } from '../context/UIContext'
-import { education, experience, profile, tools } from '../data/portfolio'
+import {
+  certifications,
+  education,
+  experience,
+  profile,
+  tools,
+} from '../data/portfolio'
 import type { Accent } from '../data/portfolio'
 
 const markerStyles: Record<Accent, string> = {
@@ -51,8 +64,8 @@ export default function Resume() {
               <span className="text-brandYellow">competências</span>.
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">
-              Seis anos entre câmera, edição e direção de arte. Uma trajetória
-              construída na prática, do set ao feed.
+              Seis anos entre escrita, edição e mão na massa. Uma trajetória
+              construída na prática, com diferentes clientes.
             </p>
           </div>
 
@@ -106,16 +119,28 @@ export default function Resume() {
                 <p className="text-xs font-bold uppercase tracking-wide text-ink/60">
                   {job.company} • {job.location}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-ink/60">
-                  {job.description}
-                </p>
+                {job.description && (
+                  <p className="mt-2 text-sm leading-relaxed text-ink/60">
+                    {job.description}
+                  </p>
+                )}
+                {job.bullets && (
+                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink/60">
+                    {job.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
               </article>
             ))}
           </div>
         </section>
 
-        <div className="space-y-6 lg:col-span-5">
-          <section className="bento-card space-y-5 p-6 sm:p-8" aria-labelledby="resume-education">
+        <div className="flex flex-col gap-6 lg:col-span-5 lg:h-full">
+          <section
+            className="bento-card shrink-0 space-y-5 p-6 sm:p-8"
+            aria-labelledby="resume-education"
+          >
             <div className="flex items-center gap-4">
               <MaximalistIcon variant="green" size="md">
                 <GraduationCap strokeWidth={2.2} />
@@ -146,7 +171,7 @@ export default function Resume() {
           </section>
 
           <section
-            className="relative overflow-hidden rounded-[2rem] border border-ink/10 bg-brandYellow p-6 shadow-soft-bento sm:p-8"
+            className="relative flex flex-col overflow-hidden rounded-[2rem] border border-ink/10 bg-brandYellow p-6 shadow-soft-bento sm:p-8 lg:flex-1"
             aria-labelledby="resume-tools"
           >
             <GraphicSticker
@@ -154,30 +179,85 @@ export default function Resume() {
               className="absolute -right-10 -top-10 w-40 text-ink opacity-20"
               rotate={10}
             />
-            <div className="relative flex items-center gap-4">
-              <MaximalistIcon variant="red" size="md">
-                <Wrench strokeWidth={2.2} />
-              </MaximalistIcon>
-              <h2
-                id="resume-tools"
-                className="font-display text-2xl font-extrabold text-ink"
-              >
-                Ferramentas
-              </h2>
-            </div>
-            <ul className="relative mt-5 flex flex-wrap gap-2">
-              {tools.map((tool) => (
-                <li
-                  key={tool}
-                  className="rounded-full border border-ink/15 bg-ink px-3.5 py-1.5 text-[11px] font-bold text-cream"
+            <div className="relative flex flex-col gap-5">
+              <div className="flex items-center gap-4">
+                <MaximalistIcon variant="red" size="md">
+                  <Wrench strokeWidth={2.2} />
+                </MaximalistIcon>
+                <h2
+                  id="resume-tools"
+                  className="font-display text-2xl font-extrabold text-ink"
                 >
-                  {tool}
-                </li>
-              ))}
-            </ul>
+                  Ferramentas
+                </h2>
+              </div>
+              <ul className="flex flex-wrap gap-2.5">
+                {tools.map((tool) => (
+                  <li
+                    key={tool}
+                    className="whitespace-nowrap rounded-full border border-ink/15 bg-ink px-4 py-1.5 text-sm font-bold text-cream"
+                  >
+                    {tool}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         </div>
       </div>
+
+      <section
+        className="bento-card p-6 sm:p-8"
+        aria-labelledby="resume-certifications"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <MaximalistIcon variant="red" size="md">
+              <Award strokeWidth={2.2} />
+            </MaximalistIcon>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink/60">
+                Aprendizado contínuo
+              </p>
+              <h2
+                id="resume-certifications"
+                className="font-display text-2xl font-extrabold text-ink"
+              >
+                Certificações
+              </h2>
+            </div>
+          </div>
+          <span className="rounded-full border border-ink/10 bg-cream px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-ink/60">
+            {certifications.length} certificações
+          </span>
+        </div>
+
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {certifications.map((certification) => (
+            <li
+              key={certification.title}
+              className="flex items-start gap-3 rounded-2xl border border-ink/10 bg-cream p-4"
+            >
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-brandRed ring-1 ring-ink/10">
+                <BadgeCheck className="h-4 w-4" strokeWidth={2.4} />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-display text-sm font-extrabold leading-snug text-ink">
+                  {certification.title}
+                </span>
+                <span className="mt-0.5 flex flex-wrap items-center gap-2 text-xs font-semibold text-ink/60">
+                  {certification.issuer}
+                  {certification.inProgress && (
+                    <span className="rounded-full bg-brandYellow px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-[0.12em] text-ink">
+                      Em curso
+                    </span>
+                  )}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <ContactBanner />
     </PageTransition>
