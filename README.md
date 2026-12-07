@@ -3,7 +3,7 @@
 Site de portfólio de **Débora Marques** (designer, social media e videomaker mobile),
 com estética editorial maximalista, mockups de reels e conteúdo centralizado para edição.
 
-**Site publicado:** https://israelmmaveira.github.io/debolinha/
+**Site publicado:** https://israelmmaveira.github.io/Debora-Marques/
 
 ## Stack
 
@@ -80,9 +80,9 @@ Sem `cvUrl`, o botão exibe um aviso de que o PDF está em breve.
 ## Deploy
 
 O deploy é feito pelo GitHub Actions em `.github/workflows/deploy.yml` a cada push
-na `main`. O site é publicado em **GitHub Pages** sob `/debolinha/`:
+na `main`. O site é publicado em **GitHub Pages** sob `/Debora-Marques/`:
 
-- `vite.config.ts` aplica `base: '/debolinha/'` somente no build.
+- `vite.config.ts` aplica `base: '/Debora-Marques/'` somente no build.
 - `BrowserRouter` usa `import.meta.env.BASE_URL` como basename.
 - O workflow copia `dist/index.html` para `dist/404.html` para o fallback das rotas
   do SPA no GitHub Pages.
