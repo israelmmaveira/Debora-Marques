@@ -196,7 +196,7 @@ export const specialties: Specialty[] = [
 export const experience: Experience[] = [
   {
     period: '2024 — 2026',
-    role: 'Social Media',
+    role: 'Designer / Social Media',
     company: 'Samba da Meia Noite',
     bullets: [
       'Planejamento estratégico e calendário editorial para projeto cultural e musical.',
@@ -209,7 +209,7 @@ export const experience: Experience[] = [
   },
   {
     period: '2025',
-    role: 'Social Media / Designer',
+    role: 'Designer',
     company: 'Metá Documentário',
     bullets: [
       'Desenvolvimento de identidade visual e estratégia para Instagram.',
@@ -220,7 +220,7 @@ export const experience: Experience[] = [
   },
   {
     period: '2023 — 2024',
-    role: 'Social Media / Designer',
+    role: 'Designer / Social Media',
     company: 'Projetos culturais para leis de incentivo',
     bullets: [
       'Comunicação digital para os projetos ‘Escola de Sambadeiras’, ‘Eu Sou de Minas Gerais’, ‘Metá Documentário’, ‘Oyo os Itans na Atualidade’, ‘Rio de Encruzilhadas’ e outros projetos culturais.',
@@ -270,7 +270,7 @@ export const experience: Experience[] = [
   },
   {
     period: 'Set. 2020 — Out. 2021',
-    role: 'Social Media',
+    role: 'Designer / Social Media',
     company: 'Agência Digital Experience',
     location: 'Belo Horizonte',
     bullets: [
