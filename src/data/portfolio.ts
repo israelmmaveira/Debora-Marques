@@ -39,7 +39,7 @@ export interface Experience {
   period: string
   role: string
   company: string
-  location: string
+  location?: string
   description?: string
   bullets?: string[]
   accent: Accent
@@ -195,9 +195,83 @@ export const specialties: Specialty[] = [
 
 export const experience: Experience[] = [
   {
-    period: '2020 — 2021',
-    role: 'Designer & Social Media',
-    company: 'agência digital experience',
+    period: '2024 — 2026',
+    role: 'Social Media',
+    company: 'Samba da Meia Noite',
+    bullets: [
+      'Planejamento estratégico e calendário editorial para projeto cultural e musical.',
+      'Criação e produção de conteúdos para Instagram, incluindo campanhas, eventos e projetos musicais.',
+      'Criação de legendas e textos alinhados à identidade do projeto.',
+      'Produção de peças gráficas, captação e edição de vídeos.',
+      'Agendamento, acompanhamento do perfil e organização da comunicação com o público.',
+    ],
+    accent: 'blue',
+  },
+  {
+    period: '2025',
+    role: 'Social Media / Designer',
+    company: 'Metá Documentário',
+    bullets: [
+      'Desenvolvimento de identidade visual e estratégia para Instagram.',
+      'Planejamento de calendário, criação de legendas e peças gráficas.',
+      'Publicação e acompanhamento do perfil.',
+    ],
+    accent: 'green',
+  },
+  {
+    period: '2023 — 2024',
+    role: 'Social Media / Designer',
+    company: 'Projetos culturais para leis de incentivo',
+    bullets: [
+      'Comunicação digital para os projetos ‘Escola de Sambadeiras’, ‘Eu Sou de Minas Gerais’, ‘Metá Documentário’, ‘Oyo os Itans na Atualidade’, ‘Rio de Encruzilhadas’ e outros projetos culturais.',
+      'Planejamento de conteúdo, calendários editoriais, peças e legendas de acordo com o plano de comunicação de cada projeto.',
+      'Atuação na comunicação de projetos vinculados a leis de incentivo, com adequação dos conteúdos e peças às contrapartidas de divulgação, aplicação de logomarcas e chancelas exigidas, regras de acessibilidade, além do cumprimento das demais exigências e autorizações previstas para cada projeto.',
+    ],
+    accent: 'yellow',
+  },
+  {
+    period: '2023',
+    role: 'Social Media',
+    company: 'Grupo Teresa',
+    bullets: [
+      'Acompanhamento de insights e desempenho do perfil.',
+      'Estratégia para Instagram e planejamento de conteúdo.',
+      'Criação de calendário de postagens, legendas e peças para redes sociais.',
+      'Relatório de desempenho.',
+    ],
+    accent: 'red',
+  },
+  {
+    period: '2022',
+    role: 'Social Media',
+    company: 'Agência Orquestra',
+    location: 'Brasil + Chile | Remoto',
+    bullets: [
+      'Planejamento, pesquisa de tendências e criação de conteúdo para diferentes segmentos.',
+      'Atuação na comunicação do próprio perfil da agência e de clientes dos segmentos de clínica odontológica, saúde animal, buffet de festas, cerimônias de formatura e gestão financeira.',
+      'Criação de calendários editoriais e textos para rede social.',
+      'Agendamento e organização de publicações com Meta Business Suite.',
+    ],
+    accent: 'blue',
+  },
+  {
+    period: '2022',
+    role: 'ADM Instagram',
+    company: 'BBB 2022',
+    location: 'Natália Deodato',
+    bullets: ['Administração do perfil da participante do BBB Natália Deodato.'],
+    accent: 'green',
+  },
+  {
+    period: '2020, 2021, 2022',
+    role: 'Criação de identidade visual',
+    company: 'Freelancer',
+    accent: 'yellow',
+  },
+  {
+    period: 'Set. 2020 — Out. 2021',
+    role: 'Social Media',
+    company: 'Agência Digital Experience',
     location: 'Belo Horizonte',
     bullets: [
       'Planejamento, criação e agendamento de conteúdos para diferentes nichos e objetivos de negócio.',
@@ -205,45 +279,28 @@ export const experience: Experience[] = [
       'Pesquisa de tendências, definição de pautas, criação de peças gráficas e edição de vídeos para redes sociais.',
       'Gestão e otimização de presença local por meio do Google Meu Negócio (atual Perfil da Empresa no Google).',
       'Geração de relatórios e acompanhamento de resultados.',
-      'Apoio em e-mail marketing, SEO e revisão de textos para blog.',
+      'Configuração de e-mail marketing com RD Station, apoio com SEO e diagramação de textos para blog com WordPress.',
     ],
-    accent: 'blue',
-  },
-  {
-    period: '2022',
-    role: 'Social Media',
-    company: 'Agência Orquestra',
-    location: 'Brasil + Chile | Remoto',
-    description:
-      'Criação de identidades, kits de campanha e conteúdo audiovisual para contas nacionais. Integração entre direção de arte e performance nas redes.',
-    accent: 'green',
-  },
-  {
-    period: '2019 — 2021',
-    role: 'Assistente de Audiovisual',
-    company: 'Produtora Lente Viva',
-    location: 'Belo Horizonte',
-    description:
-      'Apoio em captação, iluminação, edição e pós-produção de videoclipes, documentários e eventos corporativos.',
     accent: 'red',
   },
 ]
 
 export const education: Education[] = [
   {
-    period: '2020 — 2022',
-    title: 'Pós em Direção de Arte & Audiovisual',
-    school: 'PUC Minas',
-  },
-  {
-    period: '2016 — 2020',
-    title: 'Bacharelado em Comunicação Social',
-    school: 'UFMG',
+    period: 'Em curso',
+    title: 'Design de produto',
+    school: 'UNA',
   },
 ]
 
 export const tools: string[] = [
+  'Meta Business Suite',
+  'Mlabs',
+  'Canva',
   'CapCut',
+  'Inshot',
+  'Trello',
+  'Monday',
   'Premiere Pro',
   'After Effects',
   'DaVinci Resolve',
