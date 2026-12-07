@@ -380,8 +380,9 @@ export const showreel: VideoProject = {
   title: 'Showreel 2026',
   duration: '00:26',
   category: 'Direção / Conteúdo / Edição',
-  thumbUrl: '/brand/pattern.webp',
-  videoUrl: '/reels/diversos-2.mp4',
+  thumbUrl: '/reels/showreel-poster.webp',
+  videoUrl: '/reels/showreel.mp4',
+  previewVideoUrl: '/reels/showreel-preview.mp4',
   description:
     'Seleção de direção, captação e edição: produtos, cultura, bastidores e conteúdo mobile.',
 }
