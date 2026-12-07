@@ -72,6 +72,19 @@ export interface DesignProject {
   deliverables: string[]
 }
 
+export interface PreviewFrame {
+  /** Proporção da moldura, no formato aceito por `aspect-ratio`. */
+  aspect: string
+  /** Área da tela dentro da moldura. */
+  screen: {
+    left: string
+    top: string
+    width: string
+    height: string
+    radius: string
+  }
+}
+
 export interface VideoItem {
   id: number
   title: string
@@ -85,6 +98,8 @@ export interface VideoItem {
   previewFrameUrl?: string | null
   /** Poster exibido antes do preview em vídeo carregar. */
   previewPosterUrl?: string | null
+  /** Proporção e área da tela da moldura usada no preview. */
+  previewFrame?: PreviewFrame
   description: string
 }
 
@@ -316,15 +331,59 @@ export const designProjects: DesignProject[] = [
   },
 ]
 
+const frameAncestrar: PreviewFrame = {
+  aspect: '527 / 1101',
+  screen: {
+    left: '5.1%',
+    top: '3.6%',
+    width: '89.8%',
+    height: '92.8%',
+    radius: '9.5% / 4.75%',
+  },
+}
+
+const frameSamba: PreviewFrame = {
+  aspect: '527 / 1117',
+  screen: {
+    left: '5.1%',
+    top: '5.0%',
+    width: '89.8%',
+    height: '91.5%',
+    radius: '9.5% / 4.75%',
+  },
+}
+
+const frameDiversos: PreviewFrame = {
+  aspect: '782 / 1527',
+  screen: {
+    left: '6.9%',
+    top: '4.0%',
+    width: '86.2%',
+    height: '92.0%',
+    radius: '9.5% / 4.75%',
+  },
+}
+
+const frameRuda: PreviewFrame = {
+  aspect: '527 / 1101',
+  screen: {
+    left: '5.1%',
+    top: '3.6%',
+    width: '89.8%',
+    height: '92.8%',
+    radius: '9.5% / 4.75%',
+  },
+}
+
 export const showreel: VideoProject = {
   id: 0,
   title: 'Showreel 2026',
-  duration: '01:32',
+  duration: '00:26',
   category: 'Direção / Conteúdo / Edição',
   thumbUrl: '/brand/pattern.webp',
-  videoUrl: null,
+  videoUrl: '/reels/diversos-2.mp4',
   description:
-    'Compilado de direção, captação e edição: produtos, cultura, bastidores e conteúdo mobile dos últimos anos.',
+    'Seleção de direção, captação e edição: produtos, cultura, bastidores e conteúdo mobile.',
 }
 
 export const videoSectors: VideoSector[] = [
@@ -339,36 +398,52 @@ export const videoSectors: VideoSector[] = [
       {
         id: 101,
         title: 'Unboxing de joias',
-        duration: '00:24',
+        duration: '00:14',
         thumbUrl: '/reels/ancestrar-1.webp',
-        videoUrl: null,
+        videoUrl: '/reels/ancestrar-1.mp4',
+        previewVideoUrl: '/reels/ancestrar-1-preview.mp4',
+        previewFrameUrl: '/reels/ancestrar-frame.webp',
+        previewPosterUrl: '/reels/ancestrar-1-poster.webp',
+        previewFrame: frameAncestrar,
         description:
           'Abertura de caixa com foco em textura, brilho e expectativa. Conteúdo de produto para feed e stories.',
       },
       {
         id: 102,
         title: 'Detalhes que vendem',
-        duration: '00:18',
+        duration: '00:16',
         thumbUrl: '/reels/ancestrar-2.webp',
-        videoUrl: null,
+        videoUrl: '/reels/ancestrar-2.mp4',
+        previewVideoUrl: '/reels/ancestrar-2-preview.mp4',
+        previewFrameUrl: '/reels/ancestrar-frame.webp',
+        previewPosterUrl: '/reels/ancestrar-2-poster.webp',
+        previewFrame: frameAncestrar,
         description:
           'Close-ups de pingentes e acabamentos com movimento suave de câmera e som ambiente.',
       },
       {
         id: 103,
         title: 'Still em movimento',
-        duration: '00:15',
+        duration: '00:14',
         thumbUrl: '/reels/ancestrar-3.webp',
-        videoUrl: null,
+        videoUrl: '/reels/ancestrar-3.mp4',
+        previewVideoUrl: '/reels/ancestrar-3-preview.mp4',
+        previewFrameUrl: '/reels/ancestrar-frame.webp',
+        previewPosterUrl: '/reels/ancestrar-3-poster.webp',
+        previewFrame: frameAncestrar,
         description:
           'Composição de produto em still com transições e tipografia mínima para destacar a peça.',
       },
       {
         id: 104,
         title: 'Prova social',
-        duration: '00:30',
+        duration: '00:20',
         thumbUrl: '/reels/ancestrar-4.webp',
-        videoUrl: null,
+        videoUrl: '/reels/ancestrar-4.mp4',
+        previewVideoUrl: '/reels/ancestrar-4-preview.mp4',
+        previewFrameUrl: '/reels/ancestrar-frame.webp',
+        previewPosterUrl: '/reels/ancestrar-4-poster.webp',
+        previewFrame: frameAncestrar,
         description:
           'Reel de depoimento e lifestyle mostrando a joia no corpo e no dia a dia.',
       },
@@ -384,36 +459,52 @@ export const videoSectors: VideoSector[] = [
       {
         id: 201,
         title: 'Roda de samba',
-        duration: '00:42',
+        duration: '00:48',
         thumbUrl: '/reels/samba-1.webp',
-        videoUrl: null,
+        videoUrl: '/reels/samba-1.mp4',
+        previewVideoUrl: '/reels/samba-1-preview.mp4',
+        previewFrameUrl: '/reels/samba-frame.webp',
+        previewPosterUrl: '/reels/samba-1-poster.webp',
+        previewFrame: frameSamba,
         description:
           'Registro da roda com planos abertos e closes no couro, na dança e na plateia.',
       },
       {
         id: 202,
         title: 'Ensaio aberto',
-        duration: '00:28',
+        duration: '00:19',
         thumbUrl: '/reels/samba-2.webp',
-        videoUrl: null,
+        videoUrl: '/reels/samba-2.mp4',
+        previewVideoUrl: '/reels/samba-2-preview.mp4',
+        previewFrameUrl: '/reels/samba-frame.webp',
+        previewPosterUrl: '/reels/samba-2-poster.webp',
+        previewFrame: frameSamba,
         description:
           'Bastidores do ensaio com cortes no tempo da música e legendas para redes.',
       },
       {
         id: 203,
         title: 'Bastidores',
-        duration: '00:22',
+        duration: '00:18',
         thumbUrl: '/reels/samba-3.webp',
-        videoUrl: null,
+        videoUrl: '/reels/samba-3.mp4',
+        previewVideoUrl: '/reels/samba-3-preview.mp4',
+        previewFrameUrl: '/reels/samba-frame.webp',
+        previewPosterUrl: '/reels/samba-3-poster.webp',
+        previewFrame: frameSamba,
         description:
           'Making of leve e humano, mostrando o encontro antes de virar festa.',
       },
       {
         id: 204,
         title: 'Convite',
-        duration: '00:16',
+        duration: '00:24',
         thumbUrl: '/reels/samba-4.webp',
-        videoUrl: null,
+        videoUrl: '/reels/samba-4.mp4',
+        previewVideoUrl: '/reels/samba-4-preview.mp4',
+        previewFrameUrl: '/reels/samba-frame.webp',
+        previewPosterUrl: '/reels/samba-4-poster.webp',
+        previewFrame: frameSamba,
         description:
           'Peça vertical de convite com direção de arte inspirada na identidade do projeto.',
       },
@@ -436,6 +527,7 @@ export const videoSectors: VideoSector[] = [
         previewVideoUrl: '/reels/ruda-1-preview.mp4',
         previewFrameUrl: '/reels/ruda-1-frame.webp',
         previewPosterUrl: '/reels/ruda-1-poster.webp',
+        previewFrame: frameRuda,
         description:
           'Registro da oficina com depoimentos, planos de detalhe e som ambiente.',
       },
@@ -448,6 +540,7 @@ export const videoSectors: VideoSector[] = [
         previewVideoUrl: '/reels/ruda-2-preview.mp4',
         previewFrameUrl: '/reels/ruda-2-frame.webp',
         previewPosterUrl: '/reels/ruda-2-poster.webp',
+        previewFrame: frameRuda,
         description:
           'Cobertura de evento com câmera na mão, cortes rápidos e energia de rua.',
       },
@@ -460,6 +553,7 @@ export const videoSectors: VideoSector[] = [
         previewVideoUrl: '/reels/ruda-3-preview.mp4',
         previewFrameUrl: '/reels/ruda-3-frame.webp',
         previewPosterUrl: '/reels/ruda-3-poster.webp',
+        previewFrame: frameRuda,
         description:
           'Motion de cartaz e informações do evento, com tipografia cinética.',
       },
@@ -472,6 +566,7 @@ export const videoSectors: VideoSector[] = [
         previewVideoUrl: '/reels/ruda-4-preview.mp4',
         previewFrameUrl: '/reels/ruda-4-frame.webp',
         previewPosterUrl: '/reels/ruda-4-poster.webp',
+        previewFrame: frameRuda,
         description:
           'Recorte de depoimento com legendas e direção de arte documental.',
       },
@@ -488,18 +583,26 @@ export const videoSectors: VideoSector[] = [
       {
         id: 401,
         title: 'Workshop de comunicação',
-        duration: '00:21',
+        duration: '01:39',
         thumbUrl: '/reels/diversos-1.webp',
-        videoUrl: null,
+        videoUrl: '/reels/diversos-1.mp4',
+        previewVideoUrl: '/reels/diversos-1-preview.mp4',
+        previewFrameUrl: '/reels/diversos-frame.webp',
+        previewPosterUrl: '/reels/diversos-1-poster.webp',
+        previewFrame: frameDiversos,
         description:
           'Registro do workshop com dinâmicas, depoimentos e bastidores do processo.',
       },
       {
         id: 402,
         title: 'Atividade cultural',
-        duration: '00:38',
+        duration: '00:26',
         thumbUrl: '/reels/diversos-2.webp',
-        videoUrl: null,
+        videoUrl: '/reels/diversos-2.mp4',
+        previewVideoUrl: '/reels/diversos-2-preview.mp4',
+        previewFrameUrl: '/reels/diversos-frame.webp',
+        previewPosterUrl: '/reels/diversos-2-poster.webp',
+        previewFrame: frameDiversos,
         description:
           'Cobertura de atividade cultural com câmera solta, som direto e montagem rítmica.',
       },
