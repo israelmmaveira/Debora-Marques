@@ -301,13 +301,6 @@ export const tools: string[] = [
   'Inshot',
   'Trello',
   'Monday',
-  'Premiere Pro',
-  'After Effects',
-  'DaVinci Resolve',
-  'Lightroom',
-  'Photoshop',
-  'Illustrator',
-  'Figma',
 ]
 
 export interface Certification {
